@@ -1,107 +1,193 @@
-# Portfólio — Victor Reis Silva de Paula
+# 💼 Portfólio — Victor Reis Silva de Paula
 
-Site de portfólio profissional com seções de **Sobre Mim** (PT/EN), **Projetos** (linha do tempo), **Experiências** e **Contato** (ícones clicáveis e formulário com envio por e-mail).
+> [!NOTE]
+> Site de portfólio profissional para apresentar minha trajetória, habilidades, projetos e formas de contato, em português e inglês.
 
-**Site publicado:** `https://curriculo-victor-eta.vercel.app/`
+![Versão](https://img.shields.io/badge/Versão-v2.0.0-blue?style=for-the-badge)
+![React](https://img.shields.io/badge/React-18.3-007ec6?style=for-the-badge&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5.4-007ec6?style=for-the-badge&logo=vite&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
 ---
 
-## Tecnologias utilizadas
+## 📚 Índice
+- [Links Úteis](#-links-úteis)
+- [Sobre o Projeto](#-sobre-o-projeto)
+- [Funcionalidades Principais](#-funcionalidades-principais)
+- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
+- [Dependências](#-dependências)
+- [Arquitetura](#-arquitetura)
+- [Instalação e Execução](#-instalação-e-execução)
+- [Deploy](#-deploy)
+- [Estrutura de Pastas](#-estrutura-de-pastas)
+- [Demonstração](#-demonstração)
+- [Documentações utilizadas](#-documentações-utilizadas)
+- [Autor](#-autor)
+- [Licença](#-licença)
 
-- **React 18** — construção da interface
-- **Vite 5** — build e servidor de desenvolvimento
-- **CSS puro** — layout responsivo com variáveis CSS e tema escuro
-- **EmailJS** — envio do formulário de contato diretamente do front-end
-- **react-icons** — ícones (e-mail, WhatsApp, LinkedIn, GitHub)
-- **Hospedagem:** Vercel (ou GitHub Pages / Render)
+---
 
-## Dependências
+## 🔗 Links Úteis
+* 🌐 **Site publicado:** [curriculo-victor-eta.vercel.app](https://curriculo-victor-eta.vercel.app/)
+* 💻 **Repositório:** [github.com/VCTRPL/curriculo-victor](https://github.com/VCTRPL/curriculo-victor)
+
+---
+
+## 📝 Sobre o Projeto
+Trabalho da disciplina de **Desenvolvimento e Integração de Aplicações Web** (Engenharia de Software, PUC Minas).
+
+O objetivo é ter um site de portfólio simples e direto, que um recrutador consiga ler em poucos minutos, no computador ou no celular. Por isso a identidade visual é limpa: fundo claro, uma única cor de destaque (azul), fonte do sistema e nenhuma animação desnecessária.
+
+---
+
+## ✨ Funcionalidades Principais
+- 🌐 **Sobre Mim em PT/EN:** botão no menu troca o idioma do site inteiro sem recarregar a página.
+- 🗂️ **Projetos em linha do tempo:** do mais antigo ao mais recente, cada um com nome, descrição, tecnologias, link do GitHub, link do site e imagem.
+- 🎓 **Experiências:** instituição, cargo/atividade, período e descrição.
+- 📨 **Contato:** ícones clicáveis (e-mail, WhatsApp, LinkedIn, GitHub) e formulário que envia e-mail pelo **EmailJS**.
+- ✅ **Validação do formulário:** nome obrigatório, e-mail válido e mensagem com pelo menos 10 caracteres.
+- 📱 **Responsivo:** em telas menores que 760px as colunas viram uma só.
+- 📄 **Currículo em PDF** para download.
+
+---
+
+## 🛠 Tecnologias Utilizadas
+
+### 💻 Front-end
+* **Biblioteca:** React 18
+* **Linguagem:** JavaScript (ES6+), JSX
+* **Estilização:** CSS puro (variáveis CSS, Flexbox, Grid e media queries)
+* **Gerenciamento de Estado:** `useState` do React
+* **Build Tool:** Vite 5
+
+### ⚙️ Infraestrutura
+* **Hospedagem:** Vercel (gratuita)
+* **Envio de e-mail:** EmailJS (sem back-end próprio)
+
+---
+
+## 📦 Dependências
 
 | Pacote | Tipo | Função |
-| --- | --- | --- |
-| `react`, `react-dom` | runtime | Interface e renderização |
-| `@emailjs/browser` | runtime | Envio de e-mail pelo formulário |
-| `react-icons` | runtime | Ícones clicáveis da página de contato e botões |
-| `vite`, `@vitejs/plugin-react` | dev | Build e servidor de desenvolvimento |
+| :--- | :--- | :--- |
+| `react`, `react-dom` | produção | Criação e renderização da interface |
+| `@emailjs/browser` | produção | Envio do formulário de contato por e-mail |
+| `react-icons` | produção | Ícones de e-mail, WhatsApp, LinkedIn e GitHub |
+| `vite` | desenvolvimento | Servidor local e build de produção |
+| `@vitejs/plugin-react` | desenvolvimento | Suporte a JSX/React no Vite |
 
-## Estrutura de diretórios
+---
+
+## 🏗 Arquitetura
+É uma **SPA (Single Page Application)**: o navegador carrega um único `index.html` e o React monta a página dentro da `<div id="root">`. O menu usa âncoras (`#sobre`, `#projetos`…) para rolar até cada seção.
+
+- **`App.jsx`** guarda o idioma atual (`useState`) e o passa para as seções via **props**.
+- **Componentes** (`Header`, `About`, `Projects`, `Experience`, `Contact`, `Footer`): uma seção por arquivo.
+- **`data/content.js`** concentra todo o conteúdo (textos PT/EN, projetos, experiências). Os componentes só leem esses dados e geram o HTML com `.map()`. Para adicionar um projeto, basta incluir um objeto no array `projetos`.
+- **Formulário:** campos controlados pelo estado, validação antes do envio e chamada assíncrona ao EmailJS.
 
 ```
-portfolio-victor/
+index.html → main.jsx → App.jsx (idioma)
+                           ├── Header      (menu + botão PT/EN)
+                           ├── About       (foto, texto, habilidades)
+                           ├── Projects    (linha do tempo)
+                           ├── Experience  (formação)
+                           ├── Contact     (ícones + formulário → EmailJS)
+                           └── Footer
+                 data/content.js → fornece o conteúdo para todos
+```
+
+---
+
+## 🔧 Instalação e Execução
+
+### Pré-requisitos
+* **Node.js** 18 ou superior
+* **npm**
+
+### 🔑 Variáveis de Ambiente
+Copie `.env.example` para `.env.local` e preencha com os dados da sua conta no [EmailJS](https://www.emailjs.com/):
+
+| Variável | Descrição |
+| :--- | :--- |
+| `VITE_EMAILJS_SERVICE_ID` | ID do serviço de e-mail (ex.: Gmail) |
+| `VITE_EMAILJS_TEMPLATE_ID` | ID do template (usa `{{from_name}}`, `{{from_email}}`, `{{message}}`, `{{reply_to}}`) |
+| `VITE_EMAILJS_PUBLIC_KEY` | Chave pública da conta |
+
+Sem essas variáveis, o site funciona normalmente e o formulário avisa para usar o e-mail direto.
+
+### ⚡ Como Executar
+```bash
+git clone https://github.com/VCTRPL/curriculo-victor.git
+cd curriculo-victor
+npm install
+npm run dev
+```
+Acesse `http://localhost:5173`.
+
+---
+
+## 🚀 Deploy
+```bash
+npm run build     # gera a pasta dist/
+npm run preview   # testa o build localmente
+```
+Na **Vercel**: importe o repositório, use `npm run build` como comando de build e `dist` como pasta de saída, e cadastre as três variáveis do EmailJS em *Settings → Environment Variables*. Cada `git push` na branch `main` publica uma nova versão.
+
+---
+
+## 📂 Estrutura de Pastas
+```
+curriculo-victor/
 ├── public/
-│   ├── projects/                 # GIFs/imagens dos projetos (ex.: snakobra.gif)
+│   ├── foto.jpg                       # foto de perfil
+│   ├── projects/                      # imagens dos projetos
+│   │   ├── portfolio-3d.webp
+│   │   ├── allmar.webp
+│   │   └── fatboy.webp
 │   └── Curriculo_Victor_Reis_Silva_de_Paula.pdf
 ├── src/
 │   ├── components/
-│   │   ├── Header.jsx            # Menu de navegação e troca de idioma PT/EN
-│   │   ├── About.jsx             # Sobre Mim + competências
-│   │   ├── Projects.jsx          # Linha do tempo de projetos
-│   │   ├── Experience.jsx        # Experiências e formação
-│   │   ├── Contact.jsx           # Ícones de contato + formulário (EmailJS)
+│   │   ├── Header.jsx                 # menu e botão de idioma
+│   │   ├── About.jsx                  # Sobre Mim
+│   │   ├── Projects.jsx               # linha do tempo de projetos
+│   │   ├── Experience.jsx             # experiências
+│   │   ├── Contact.jsx                # ícones + formulário (EmailJS)
 │   │   └── Footer.jsx
 │   ├── data/
-│   │   └── content.js            # Todo o conteúdo editável (textos, projetos, experiências)
-│   ├── App.jsx                   # Composição das seções e estado do idioma
-│   ├── main.jsx                  # Ponto de entrada
-│   └── index.css                 # Estilos e responsividade
-├── .env.example                  # Variáveis de ambiente do EmailJS
+│   │   └── content.js                 # todo o conteúdo do site
+│   ├── App.jsx                        # junta as seções e guarda o idioma
+│   ├── main.jsx                       # ponto de entrada do React
+│   └── index.css                      # estilos e responsividade
+├── .env.example
 ├── index.html
-├── vite.config.js
-└── package.json
+├── package.json
+└── vite.config.js
 ```
 
-## Instalação e execução local
+---
 
-Pré-requisito: **Node.js 18+** e npm.
+## 🎥 Demonstração
 
-```bash
-# 1. Clone o repositório
-git clone https://github.com/VCTRPL/curriculo-victor.git
-cd curriculo-victor
+| Portfólio 3D | All Mar Beach Sports | FatBoy Defumados |
+| :---: | :---: | :---: |
+| <img src="public/projects/portfolio-3d.webp" width="260"> | <img src="public/projects/allmar.webp" width="260"> | <img src="public/projects/fatboy.webp" width="260"> |
 
-# 2. Instale as dependências
-npm install
+---
 
-# 3. (Opcional) Configure o formulário de contato
-cp .env.example .env.local
-# preencha VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID e VITE_EMAILJS_PUBLIC_KEY
+## 🔗 Documentações utilizadas
+* 📖 [React](https://react.dev/)
+* 📖 [Vite](https://vite.dev/)
+* 📖 [EmailJS](https://www.emailjs.com/docs/)
+* 📖 [React Icons](https://react-icons.github.io/react-icons/)
+* 📖 [Vercel](https://vercel.com/docs)
 
-# 4. Rode em modo de desenvolvimento
-npm run dev
-```
+---
 
-Acesse `http://localhost:5173`.
+## 👤 Autor
+**Victor Reis Silva de Paula**: [GitHub](https://github.com/VCTRPL) · [LinkedIn](https://linkedin.com/in/victor-paula)
 
-### Configurando o envio de e-mail (EmailJS)
+---
 
-1. Crie uma conta em [emailjs.com](https://www.emailjs.com/) e conecte seu Gmail em **Email Services**.
-2. Crie um template em **Email Templates** usando as variáveis `{{from_name}}`, `{{from_email}}`, `{{message}}` e `{{reply_to}}`.
-3. Copie o **Service ID**, o **Template ID** e a **Public Key** para o `.env.local`.
-4. Em produção, cadastre as mesmas variáveis no painel de Environment Variables da Vercel.
-
-Sem essas variáveis, o formulário exibe uma mensagem orientando o visitante a usar o e-mail direto.
-
-### Build de produção
-
-```bash
-npm run build      # gera a pasta dist/
-npm run preview    # visualiza o build localmente
-```
-
-## Como atualizar o conteúdo
-
-Todo o texto, projetos e experiências ficam em `src/data/content.js`.
-
-- **Projetos:** adicione um objeto em `projects` (mantendo a ordem do mais antigo para o mais recente) e coloque o GIF em `public/projects/`, informando o caminho no campo `media`.
-- **Experiências:** adicione um objeto em `experiences` com instituição, cargo, período e descrição.
-- **Textos "Sobre Mim":** edite `about.pt` e `about.en`.
-
-## Hospedagem
-
-**Vercel (recomendado):** importe o repositório na Vercel. Ela detecta o Vite automaticamente; use `npm run build` como comando e `dist` como diretório de saída.
-
-**GitHub Pages:** altere `base` em `vite.config.js` para `'/NOME-DO-REPO/'`, rode `npm run build` e publique a pasta `dist/`.
-
-## Licença
-
+## 📄 Licença
 Uso pessoal e acadêmico.

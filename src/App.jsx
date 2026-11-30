@@ -5,25 +5,21 @@ import Projects from './components/Projects.jsx';
 import Experience from './components/Experience.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
-import { ui } from './data/content.js';
 
 export default function App() {
-  const [lang, setLang] = useState('pt');
-  const t = ui[lang];
+  // Idioma atual do site: 'pt' ou 'en'
+  const [idioma, setIdioma] = useState('pt');
 
   return (
     <>
-      <a className="skip-link" href="#sobre">
-        {lang === 'pt' ? 'Pular para o conteúdo' : 'Skip to content'}
-      </a>
-      <Header t={t} lang={lang} setLang={setLang} />
+      <Header idioma={idioma} setIdioma={setIdioma} />
       <main>
-        <About t={t} lang={lang} />
-        <Projects t={t} lang={lang} />
-        <Experience t={t} lang={lang} />
-        <Contact t={t} lang={lang} />
+        <About idioma={idioma} />
+        <Projects idioma={idioma} />
+        <Experience idioma={idioma} />
+        <Contact idioma={idioma} />
       </main>
-      <Footer t={t} />
+      <Footer />
     </>
   );
 }

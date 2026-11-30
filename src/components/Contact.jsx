@@ -1,162 +1,109 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { FaEnvelope, FaWhatsapp, FaLinkedin, FaGithub } from 'react-icons/fa';
-import { profile } from '../data/content.js';
+import { perfil, textos } from '../data/content.js';
 
+// Chaves do EmailJS, lidas do arquivo .env.local (ou do painel da Vercel)
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const formularioVazio = { nome: '', email: '', mensagem: '' };
 
-const channels = [
-  { key: 'email', href: `mailto:${profile.email}`, label: 'E-mail', icon: FaEnvelope },
-  { key: 'whatsapp', href: profile.whatsapp, label: 'WhatsApp', icon: FaWhatsapp },
-  { key: 'linkedin', href: profile.linkedin, label: 'LinkedIn', icon: FaLinkedin },
-  { key: 'github', href: profile.github, label: 'GitHub', icon: FaGithub },
-];
+export default function Contact({ idioma }) {
+  const t = textos[idioma];
+  const [form, setForm] = useState(formularioVazio);
+  const [erros, setErros] = useState({});
+  const [aviso, setAviso] = useState('');
+  const [enviando, setEnviando] = useState(false);
 
-export default function Contact({ t }) {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState({ type: '', text: '' });
-  const [sending, setSending] = useState(false);
+  function atualizarCampo(evento) {
+    setForm({ ...form, [evento.target.name]: evento.target.value });
+  }
 
-  const validate = (values) => {
-    const e = {};
-    if (!values.name.trim()) e.name = t.errors.name;
-    if (!EMAIL_RE.test(values.email.trim())) e.email = t.errors.email;
-    if (values.message.trim().length < 10) e.message = t.errors.message;
-    return e;
-  };
+  function validar() {
+    const novosErros = {};
+    if (form.nome.trim() === '') novosErros.nome = t.erroNome;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) novosErros.email = t.erroEmail;
+    if (form.mensagem.trim().length < 10) novosErros.mensagem = t.erroMensagem;
+    return novosErros;
+  }
 
-  const handleChange = (ev) => {
-    const { name, value } = ev.target;
-    const next = { ...form, [name]: value };
-    setForm(next);
-    if (errors[name]) setErrors(validate(next));
-  };
+  async function enviar(evento) {
+    evento.preventDefault(); // impede a página de recarregar
 
-  const handleSubmit = async (ev) => {
-    ev.preventDefault();
-    const e = validate(form);
-    setErrors(e);
-    if (Object.keys(e).length) return;
+    const novosErros = validar();
+    setErros(novosErros);
+    if (Object.keys(novosErros).length > 0) return;
 
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-      setStatus({ type: 'error', text: t.notConfigured });
+      setAviso(t.naoConfigurado);
       return;
     }
 
-    setSending(true);
-    setStatus({ type: '', text: '' });
+    setEnviando(true);
     try {
       await emailjs.send(
         SERVICE_ID,
         TEMPLATE_ID,
-        {
-          from_name: form.name.trim(),
-          from_email: form.email.trim(),
-          message: form.message.trim(),
-          reply_to: form.email.trim(),
-        },
+        { from_name: form.nome, from_email: form.email, reply_to: form.email, message: form.mensagem },
         { publicKey: PUBLIC_KEY }
       );
-      setStatus({ type: 'success', text: t.success });
-      setForm({ name: '', email: '', message: '' });
+      setAviso(t.sucesso);
+      setForm(formularioVazio);
     } catch {
-      setStatus({ type: 'error', text: t.failure });
-    } finally {
-      setSending(false);
+      setAviso(t.falha);
     }
-  };
+    setEnviando(false);
+  }
 
   return (
-    <section id="contato" className="section section-alt">
+    <section id="contato" className="secao secao-cinza">
       <div className="container">
-        <h2 className="section-title">{t.contactTitle}</h2>
-        <p className="section-sub">{t.contactSub}</p>
+        <h2>{t.menu.contato}</h2>
+        <p className="descricao-secao">{t.contatoSub}</p>
 
-        <div className="contact-grid">
+        <div className="contato">
           <div>
-            <h3 className="sub-title">{t.channels}</h3>
-            <ul className="channel-list">
-              {channels.map(({ key, href, label, icon: Icon }) => (
-                <li key={key}>
-                  <a
-                    className="channel"
-                    href={href}
-                    target={key === 'email' || key === 'whatsapp' ? undefined : '_blank'}
-                    rel={key === 'email' || key === 'whatsapp' ? undefined : 'noopener noreferrer'}
-                    aria-label={label}
-                  >
-                    <Icon aria-hidden="true" />
-                    <span>{label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="contact-info">
-              {profile.email}
-              <br />
-              {profile.phone}
-            </p>
+            <div className="icones">
+              <a href={`mailto:${perfil.email}`} aria-label="E-mail">
+                <FaEnvelope />
+              </a>
+              <a href={perfil.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+                <FaWhatsapp />
+              </a>
+              <a href={perfil.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <FaLinkedin />
+              </a>
+              <a href={perfil.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                <FaGithub />
+              </a>
+            </div>
+            <p>{perfil.email}</p>
+            <p>{perfil.telefone}</p>
           </div>
 
-          <form className="card contact-form" onSubmit={handleSubmit} noValidate>
-            <Field label={t.form.name} name="name" value={form.name} onChange={handleChange} error={errors.name} />
-            <Field
-              label={t.form.email}
-              name="email"
-              type="email"
-              value={form.email}
-              onChange={handleChange}
-              error={errors.email}
-            />
-            <Field
-              label={t.form.message}
-              name="message"
-              as="textarea"
-              value={form.message}
-              onChange={handleChange}
-              error={errors.message}
-            />
+          <form className="card formulario" onSubmit={enviar} noValidate>
+            <label htmlFor="nome">{t.nome}</label>
+            <input id="nome" name="nome" value={form.nome} onChange={atualizarCampo} />
+            {erros.nome && <span className="erro">{erros.nome}</span>}
 
-            <button className="btn btn-primary" type="submit" disabled={sending}>
-              {sending ? t.form.sending : t.form.send}
+            <label htmlFor="email">{t.email}</label>
+            <input id="email" name="email" type="email" value={form.email} onChange={atualizarCampo} />
+            {erros.email && <span className="erro">{erros.email}</span>}
+
+            <label htmlFor="mensagem">{t.mensagem}</label>
+            <textarea id="mensagem" name="mensagem" rows="5" value={form.mensagem} onChange={atualizarCampo} />
+            {erros.mensagem && <span className="erro">{erros.mensagem}</span>}
+
+            <button className="botao" type="submit" disabled={enviando}>
+              {enviando ? t.enviando : t.enviar}
             </button>
 
-            {status.text && (
-              <p className={`form-status ${status.type}`} role="status" aria-live="polite">
-                {status.text}
-              </p>
-            )}
+            {aviso && <p className="aviso">{aviso}</p>}
           </form>
         </div>
       </div>
     </section>
-  );
-}
-
-function Field({ label, name, error, as = 'input', ...rest }) {
-  const id = `field-${name}`;
-  const Tag = as;
-  return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
-      <Tag
-        id={id}
-        name={name}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
-        rows={as === 'textarea' ? 5 : undefined}
-        {...rest}
-      />
-      {error && (
-        <span id={`${id}-error`} className="field-error">
-          {error}
-        </span>
-      )}
-    </div>
   );
 }

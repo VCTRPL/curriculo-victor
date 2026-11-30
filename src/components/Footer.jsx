@@ -1,14 +1,7 @@
-import { profile } from '../data/content.js';
-
-export default function Footer({ t }) {
+export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="container footer-inner">
-        <p>
-          © {new Date().getFullYear()} {profile.name}
-        </p>
-        <p className="muted">{t.footer}</p>
-      </div>
+    <footer className="rodape">
+      <p>© {new Date().getFullYear()} Victor Reis Silva de Paula · React + Vite</p>
     </footer>
   );
 }

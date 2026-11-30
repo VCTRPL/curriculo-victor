@@ -1,199 +1,168 @@
-// Todo o conteúdo do site fica aqui. Edite este arquivo para atualizar textos, projetos e experiências.
+// Todo o conteúdo do site fica aqui.
+// Para atualizar textos, projetos ou experiências, edite só este arquivo.
 
-export const profile = {
-  name: 'Victor Reis Silva de Paula',
-  shortName: 'Victor Reis',
-  location: 'Betim, MG, Brasil',
+export const perfil = {
+  nome: 'Victor Reis Silva de Paula',
+  foto: '/foto.jpg',
+  cidade: 'Betim, MG',
   email: 'victorrsdp@gmail.com',
-  phone: '(31) 99777-7135',
+  telefone: '(31) 99777-7135',
   whatsapp: 'https://wa.me/5531997777135',
   linkedin: 'https://linkedin.com/in/victor-paula',
   github: 'https://github.com/VCTRPL',
-  cvFile: '/Curriculo_Victor_Reis_Silva_de_Paula.pdf',
+  curriculo: '/Curriculo_Victor_Reis_Silva_de_Paula.pdf',
 };
 
-export const about = {
+// Sobre Mim em português e inglês
+export const sobre = {
   pt: {
-    label: 'Português',
-    headline: 'Desenvolvedor em formação, com foco em experiência do usuário',
-    paragraphs: [
-      'Sou estudante de Engenharia de Software na PUC Minas, no 2º período, com previsão de conclusão em 2029. Estou no começo da minha trajetória e ainda não tenho experiência profissional de mercado.',
-      'Crio soluções digitais modernas, funcionais e agradáveis de usar. Tenho conhecimentos em HTML, CSS, JavaScript e Python, estou estudando Java e uso Git, GitHub, VS Code e terminal nos meus projetos acadêmicos e pessoais.',
-      'Sou fluente em inglês (diploma Cambridge). Meu objetivo é conquistar minha primeira oportunidade profissional na área de desenvolvimento de software, aplicando na prática o que aprendo na graduação.',
+    titulo: 'Estudante de Engenharia de Software',
+    texto: [
+      'Sou estudante de Engenharia de Software na PUC Minas, com previsão de conclusão em 2029. Gosto de criar sites e sistemas bonitos, simples de usar e que funcionem bem.',
+      'Tenho conhecimentos em HTML, CSS, JavaScript, React e Python, e estou estudando Java. Uso Git, GitHub e VS Code no dia a dia dos meus projetos.',
+      'Sou fluente em inglês (diploma Cambridge). Meu objetivo é conquistar minha primeira oportunidade na área de desenvolvimento de software.',
     ],
   },
   en: {
-    label: 'English',
-    headline: 'Developer in training, focused on user experience',
-    paragraphs: [
-      'I am a Software Engineering student at PUC Minas, in my 2nd semester, expected to graduate in 2029. I am at the start of my journey and do not have professional market experience yet.',
-      'I build modern, functional and pleasant digital solutions. I have knowledge of HTML, CSS, JavaScript and Python, I am currently studying Java, and I use Git, GitHub, VS Code and the terminal in my academic and personal projects.',
-      'I am fluent in English (Cambridge diploma). My goal is to land my first professional opportunity in software development, applying in practice what I learn in my degree.',
+    titulo: 'Software Engineering student',
+    texto: [
+      'I am a Software Engineering student at PUC Minas, expected to graduate in 2029. I enjoy building good-looking websites and systems that are simple to use and work well.',
+      'I know HTML, CSS, JavaScript, React and Python, and I am currently studying Java. I use Git, GitHub and VS Code in my everyday projects.',
+      'I am fluent in English (Cambridge diploma). My goal is to land my first opportunity in software development.',
     ],
   },
 };
 
-// Competências — níveis autoavaliados, conforme o currículo.
-export const skills = [
-  { name: 'HTML & CSS', level: 'Introdutório', pct: 40 },
-  { name: 'JavaScript', level: 'Básico', pct: 35 },
-  { name: 'Python', level: 'Inicial', pct: 30 },
-  { name: 'Java', level: 'Em estudo', pct: 15 },
-];
+export const habilidades = ['HTML', 'CSS', 'JavaScript', 'React', 'Python', 'Java', 'Git', 'GitHub'];
 
-export const tools = ['Visual Studio Code', 'Git', 'GitHub', 'Terminal / linha de comando'];
-
-export const softSkills = {
-  pt: ['Aprendizado rápido', 'Organização', 'Trabalho em equipe', 'Comunicação', 'Pensamento analítico', 'Resolução de problemas', 'Proatividade'],
-  en: ['Fast learner', 'Organization', 'Teamwork', 'Communication', 'Analytical thinking', 'Problem solving', 'Proactivity'],
-};
-
-export const languages = [
-  { name: 'Português', level: { pt: 'Nativo', en: 'Native' } },
-  { name: 'Inglês', level: { pt: 'Fluente · diploma Cambridge', en: 'Fluent · Cambridge diploma' } },
-  { name: 'Espanhol', level: { pt: 'Básico', en: 'Basic' } },
-];
-
-/*
-  PROJETOS — linha do tempo do mais antigo para o mais recente.
-  Obs.: a data abaixo é a da última atualização de cada repositório no GitHub.
-  Para cada projeto, coloque um GIF/imagem em public/projects/ e informe o caminho em `media`.
-*/
-export const projects = [
+// Projetos: do mais antigo para o mais recente (linha do tempo)
+export const projetos = [
   {
-    id: 'snakobra',
-    date: '2026-06',
-    dateLabel: { pt: 'Jun/2026', en: 'Jun/2026' },
-    name: 'Snakobra (JogoPy)',
-    description: {
-      pt: 'Jogo da cobrinha em Python, projeto final da disciplina Introdução a Algoritmos. Tem HUD com pontuação e tempo de sobrevivência, ranking Top 5 salvo em arquivo e testes automatizados.',
-      en: 'Snake game in Python, the final project of the Introduction to Algorithms course. Features a HUD with score and survival time, a Top 5 ranking saved to file, and automated tests.',
+    nome: 'Snakobra (JogoPy)',
+    data: 'Jun/2026',
+    descricao: {
+      pt: 'Jogo da cobrinha em Python, projeto final da disciplina Introdução a Algoritmos, com pontuação, ranking Top 5 salvo em arquivo e testes automatizados.',
+      en: 'Snake game in Python, the final project of the Introduction to Algorithms course, with score, a Top 5 ranking saved to file and automated tests.',
     },
-    tech: ['Python', 'Pygame', 'pytest'],
-    repo: 'https://github.com/VCTRPL/JogoPy',
-    media: null, // ex.: '/projects/snakobra.gif'
+    tecnologias: ['Python', 'Pygame', 'pytest'],
+    repositorio: 'https://github.com/VCTRPL/JogoPy',
+    site: null,
+    imagem: null,
   },
   {
-    id: 'catalogo-produtos',
-    date: '2026-11-02',
-    dateLabel: { pt: 'Nov/2026', en: 'Nov/2026' },
-    name: 'Catálogo de Produtos',
-    description: {
-      pt: 'Catálogo de produtos em React integrado a uma API REST. Permite buscar produtos por nome, ver detalhes com estoque e trata estados de lista vazia e API indisponível.',
-      en: 'Product catalog in React integrated with a REST API. Lets users search products by name, view details including stock, and handles empty-list and API-unavailable states.',
+    nome: 'Portfólio 3D',
+    data: 'Out/2026',
+    descricao: {
+      pt: 'Portfólio interativo em 3D: um escritório à noite com um computador retrô. Ao ligar o computador, o currículo aparece na tela do monitor como um site navegável.',
+      en: 'Interactive 3D portfolio: a night-time office with a retro computer. When you turn it on, the résumé shows up on the monitor as a site you can browse.',
     },
-    tech: ['React', 'Vite', 'JavaScript', 'Node.js', 'Express'],
-    repo: 'https://github.com/VCTRPL/catalogo-produtos',
-    media: null,
+    tecnologias: ['React', 'Three.js', 'React Three Fiber', 'Vite'],
+    repositorio: 'https://github.com/VCTRPL/Portfolio-3D',
+    site: 'https://vctrpl.vercel.app',
+    imagem: '/projects/portfolio-3d.webp',
   },
   {
-    id: 'portfolio-3d',
-    date: '2026-11',
-    dateLabel: { pt: 'Nov/2026', en: 'Nov/2026' },
-    name: 'Portfolio 3D',
-    description: {
-      pt: 'Portfólio interativo em 3D: um escritório noturno com um computador retrô de tubo (CRT), onde o currículo aparece na tela como um sistema operacional navegável.',
-      en: 'Interactive 3D portfolio: a night-time office with a retro CRT computer, where the résumé appears on screen as a navigable operating system.',
+    nome: 'Catálogo de Produtos',
+    data: 'Nov/2026',
+    descricao: {
+      pt: 'Catálogo de produtos em React integrado a uma API REST, com busca por nome e página de detalhes com estoque.',
+      en: 'Product catalog in React integrated with a REST API, with search by name and a details page showing stock.',
     },
-    tech: ['React', 'Three.js', 'React Three Fiber', 'Vite', 'Vercel'],
-    repo: 'https://github.com/VCTRPL/Portfolio-3D',
-    media: null,
+    tecnologias: ['React', 'Vite', 'Node.js', 'Express'],
+    repositorio: 'https://github.com/VCTRPL/catalogo-produtos',
+    site: null,
+    imagem: null,
+  },
+  {
+    nome: 'All Mar Beach Sports',
+    data: 'Nov/2026',
+    descricao: {
+      pt: 'Site institucional de uma arena de esportes de areia em Betim (MG), com quadra em 3D, galeria, modalidades e botão de reserva.',
+      en: 'Website for a beach sports arena in Betim (MG), with a 3D court, gallery, sports offered and a booking button.',
+    },
+    tecnologias: ['React', 'TypeScript', 'Vite', 'Three.js', 'GSAP'],
+    repositorio: 'https://github.com/VCTRPL/allmar',
+    site: 'https://allmar-beta.vercel.app',
+    imagem: '/projects/allmar.webp',
+  },
+  {
+    nome: 'FatBoy Defumados',
+    data: 'Nov/2026',
+    descricao: {
+      pt: 'Site de uma hamburgueria American BBQ, com cardápio, carrossel de burgers no topo, horário de funcionamento e reserva de mesa pelo WhatsApp.',
+      en: 'Website for an American BBQ burger restaurant, with menu, burger carousel, opening hours and table booking via WhatsApp.',
+    },
+    tecnologias: ['HTML', 'CSS', 'JavaScript', 'Vite', 'GSAP'],
+    repositorio: 'https://github.com/VCTRPL/fatboy',
+    site: 'https://fatboydefumados.vercel.app',
+    imagem: '/projects/fatboy.webp',
   },
 ];
 
-/*
-  EXPERIÊNCIAS — o currículo não lista estágios ou freelas ainda.
-  Para incluir algo novo, copie um bloco e preencha. Os itens abaixo são formação e idiomas.
-*/
-export const experiences = [
+// Experiências e formação
+export const experiencias = [
   {
-    org: 'Pontifícia Universidade Católica de Minas Gerais (PUC Minas)',
-    role: { pt: 'Bacharelado em Engenharia de Software', en: 'Bachelor of Software Engineering' },
-    period: { pt: 'Em andamento · previsão de conclusão 2029', en: 'In progress · expected graduation 2029' },
-    description: {
-      pt: 'Graduação em andamento (2º período). Desenvolvo projetos acadêmicos e pessoais em desenvolvimento web e Python.',
-      en: 'Degree in progress (2nd semester). I develop academic and personal projects in web development and Python.',
+    local: 'PUC Minas',
+    cargo: { pt: 'Bacharelado em Engenharia de Software', en: 'Bachelor of Software Engineering' },
+    periodo: { pt: 'Em andamento · conclusão prevista em 2029', en: 'In progress · expected graduation 2029' },
+    descricao: {
+      pt: 'Graduação em andamento, com projetos acadêmicos em desenvolvimento web, Python e Java.',
+      en: 'Degree in progress, with academic projects in web development, Python and Java.',
     },
-    type: 'education',
   },
   {
-    org: 'HC School (Betim, MG)',
-    role: { pt: 'Curso de Inglês · Diploma Cambridge', en: 'English course · Cambridge diploma' },
-    period: { pt: 'Período não informado', en: 'Period not informed' },
-    description: {
-      pt: 'Concluí o curso com diploma Cambridge, atingindo fluência em inglês.',
-      en: 'Completed the course with a Cambridge diploma, reaching fluency in English.',
+    local: 'HC School',
+    cargo: { pt: 'Curso de inglês · Diploma Cambridge', en: 'English course · Cambridge diploma' },
+    periodo: { pt: 'Concluído', en: 'Completed' },
+    descricao: {
+      pt: 'Curso concluído com diploma Cambridge, com fluência em inglês.',
+      en: 'Completed with a Cambridge diploma, reaching fluency in English.',
     },
-    type: 'education',
   },
 ];
 
-export const experienceNote = {
-  pt: 'Ainda não tenho experiência profissional de mercado. Estou em busca da minha primeira oportunidade.',
-  en: 'I do not have professional market experience yet. I am looking for my first opportunity.',
-};
-
-export const ui = {
+// Textos fixos da interface em cada idioma
+export const textos = {
   pt: {
-    nav: { about: 'Sobre Mim', projects: 'Projetos', experience: 'Experiências', contact: 'Contato' },
-    cv: 'Baixar currículo',
-    aboutTitle: 'Sobre Mim',
-    skillsTitle: 'Competências técnicas',
-    softTitle: 'Competências comportamentais',
-    toolsTitle: 'Ferramentas',
-    langTitle: 'Idiomas',
-    projectsTitle: 'Projetos',
-    projectsSub: 'Linha do tempo, do mais antigo ao mais recente.',
-    noMedia: 'GIF do projeto em breve',
-    techLabel: 'Tecnologias',
-    repoLabel: 'Repositório',
-    expTitle: 'Experiências',
-    expSub: 'Formação, idiomas e próximos passos.',
-    contactTitle: 'Contato',
-    contactSub: 'Quer conversar sobre uma oportunidade ou um projeto? Mande uma mensagem.',
-    form: { name: 'Nome', email: 'E-mail', message: 'Mensagem', send: 'Enviar mensagem', sending: 'Enviando...' },
-    errors: {
-      name: 'Informe seu nome.',
-      email: 'Informe um e-mail válido.',
-      message: 'Escreva uma mensagem com pelo menos 10 caracteres.',
-    },
-    success: 'Mensagem enviada! Obrigado pelo contato.',
-    failure: 'Não foi possível enviar agora. Tente novamente ou escreva para o e-mail ao lado.',
-    notConfigured: 'Formulário ainda não configurado. Escreva diretamente para o e-mail ao lado.',
-    footer: 'Feito com React + Vite.',
-    channels: 'Canais',
-    menu: 'Abrir menu',
-    close: 'Fechar menu',
+    menu: { sobre: 'Sobre Mim', projetos: 'Projetos', experiencias: 'Experiências', contato: 'Contato' },
+    baixarCv: 'Baixar currículo',
+    habilidades: 'Habilidades',
+    projetosSub: 'Do mais antigo ao mais recente.',
+    semImagem: 'Imagem em breve',
+    repositorio: 'Repositório',
+    verSite: 'Ver site',
+    contatoSub: 'Quer conversar sobre uma oportunidade ou um projeto? Me mande uma mensagem.',
+    nome: 'Nome',
+    email: 'E-mail',
+    mensagem: 'Mensagem',
+    enviar: 'Enviar',
+    enviando: 'Enviando...',
+    erroNome: 'Informe seu nome.',
+    erroEmail: 'Informe um e-mail válido.',
+    erroMensagem: 'A mensagem precisa ter pelo menos 10 caracteres.',
+    sucesso: 'Mensagem enviada! Obrigado pelo contato.',
+    falha: 'Não foi possível enviar agora. Tente de novo ou use o e-mail ao lado.',
+    naoConfigurado: 'Formulário ainda não configurado. Use o e-mail ao lado.',
   },
   en: {
-    nav: { about: 'About', projects: 'Projects', experience: 'Experience', contact: 'Contact' },
-    cv: 'Download résumé',
-    aboutTitle: 'About Me',
-    skillsTitle: 'Technical skills',
-    softTitle: 'Soft skills',
-    toolsTitle: 'Tools',
-    langTitle: 'Languages',
-    projectsTitle: 'Projects',
-    projectsSub: 'Timeline, from oldest to newest.',
-    noMedia: 'Project GIF coming soon',
-    techLabel: 'Technologies',
-    repoLabel: 'Repository',
-    expTitle: 'Experience',
-    expSub: 'Education, languages and next steps.',
-    contactTitle: 'Contact',
-    contactSub: 'Want to talk about an opportunity or a project? Send me a message.',
-    form: { name: 'Name', email: 'Email', message: 'Message', send: 'Send message', sending: 'Sending...' },
-    errors: {
-      name: 'Please enter your name.',
-      email: 'Please enter a valid email.',
-      message: 'Please write a message with at least 10 characters.',
-    },
-    success: 'Message sent! Thanks for reaching out.',
-    failure: 'Could not send right now. Please try again or email me directly.',
-    notConfigured: 'Form not configured yet. Please email me directly.',
-    footer: 'Built with React + Vite.',
-    channels: 'Channels',
-    menu: 'Open menu',
-    close: 'Close menu',
+    menu: { sobre: 'About', projetos: 'Projects', experiencias: 'Experience', contato: 'Contact' },
+    baixarCv: 'Download résumé',
+    habilidades: 'Skills',
+    projetosSub: 'From oldest to newest.',
+    semImagem: 'Image coming soon',
+    repositorio: 'Repository',
+    verSite: 'Live site',
+    contatoSub: 'Want to talk about an opportunity or a project? Send me a message.',
+    nome: 'Name',
+    email: 'Email',
+    mensagem: 'Message',
+    enviar: 'Send',
+    enviando: 'Sending...',
+    erroNome: 'Please enter your name.',
+    erroEmail: 'Please enter a valid email.',
+    erroMensagem: 'The message needs at least 10 characters.',
+    sucesso: 'Message sent! Thanks for reaching out.',
+    falha: 'Could not send right now. Try again or use the email on the side.',
+    naoConfigurado: 'Form not configured yet. Please use the email on the side.',
   },
 };

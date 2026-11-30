@@ -1,26 +1,21 @@
-import { experiences, experienceNote } from '../data/content.js';
+import { experiencias, textos } from '../data/content.js';
 
-export default function Experience({ t, lang }) {
+export default function Experience({ idioma }) {
+  const t = textos[idioma];
+
   return (
-    <section id="experiencias" className="section">
+    <section id="experiencias" className="secao">
       <div className="container">
-        <h2 className="section-title">{t.expTitle}</h2>
-        <p className="section-sub">{t.expSub}</p>
+        <h2>{t.menu.experiencias}</h2>
 
-        <ul className="exp-list">
-          {experiences.map((e) => (
-            <li className="card exp-item" key={e.org}>
-              <div className="exp-head">
-                <h3>{e.org}</h3>
-                <span className="exp-period">{e.period[lang]}</span>
-              </div>
-              <p className="exp-role">{e.role[lang]}</p>
-              <p>{e.description[lang]}</p>
-            </li>
-          ))}
-        </ul>
-
-        <p className="note">{experienceNote[lang]}</p>
+        {experiencias.map((e) => (
+          <article className="card experiencia" key={e.local}>
+            <h3>{e.local}</h3>
+            <p className="cargo">{e.cargo[idioma]}</p>
+            <p className="periodo">{e.periodo[idioma]}</p>
+            <p>{e.descricao[idioma]}</p>
+          </article>
+        ))}
       </div>
     </section>
   );

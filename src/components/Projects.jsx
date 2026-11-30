@@ -1,44 +1,47 @@
-import { projects } from '../data/content.js';
-import { FaGithub } from 'react-icons/fa';
+import { projetos, textos } from '../data/content.js';
 
-export default function Projects({ t, lang }) {
+export default function Projects({ idioma }) {
+  const t = textos[idioma];
+
   return (
-    <section id="projetos" className="section section-alt">
+    <section id="projetos" className="secao secao-cinza">
       <div className="container">
-        <h2 className="section-title">{t.projectsTitle}</h2>
-        <p className="section-sub">{t.projectsSub}</p>
+        <h2>{t.menu.projetos}</h2>
+        <p className="descricao-secao">{t.projetosSub}</p>
 
-        <ol className="timeline">
-          {projects.map((p) => (
-            <li className="timeline-item" key={p.id}>
-              <span className="timeline-date">{p.dateLabel[lang]}</span>
-              <article className="card project-card">
-                <div className="project-media">
-                  {p.media ? (
-                    <img src={p.media} alt={`${p.name}`} loading="lazy" />
-                  ) : (
-                    <div className="media-placeholder" role="img" aria-label={t.noMedia}>
-                      <span>{t.noMedia}</span>
-                    </div>
-                  )}
-                </div>
+        {/* Linha do tempo: cada <li> é um projeto */}
+        <ol className="linha-do-tempo">
+          {projetos.map((p) => (
+            <li key={p.nome}>
+              <span className="data">{p.data}</span>
 
-                <div className="project-body">
-                  <h3>{p.name}</h3>
-                  <p>{p.description[lang]}</p>
+              <article className="card projeto">
+                {p.imagem ? (
+                  <img src={p.imagem} alt={`Tela do projeto ${p.nome}`} loading="lazy" />
+                ) : (
+                  <div className="sem-imagem">{t.semImagem}</div>
+                )}
 
-                  <div className="chips">
-                    {p.tech.map((tech) => (
-                      <span className="chip" key={tech}>
-                        {tech}
-                      </span>
+                <div className="projeto-texto">
+                  <h3>{p.nome}</h3>
+                  <p>{p.descricao[idioma]}</p>
+
+                  <ul className="tags">
+                    {p.tecnologias.map((tec) => (
+                      <li key={tec}>{tec}</li>
                     ))}
-                  </div>
+                  </ul>
 
-                  <a className="btn btn-ghost" href={p.repo} target="_blank" rel="noopener noreferrer">
-                    <FaGithub aria-hidden="true" />
-                    {t.repoLabel}
-                  </a>
+                  <div className="links">
+                    <a href={p.repositorio} target="_blank" rel="noreferrer">
+                      {t.repositorio}
+                    </a>
+                    {p.site && (
+                      <a href={p.site} target="_blank" rel="noreferrer">
+                        {t.verSite}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             </li>
