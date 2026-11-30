@@ -38,18 +38,6 @@ export const habilidades = ['HTML', 'CSS', 'JavaScript', 'React', 'Python', 'Jav
 // Projetos: do mais antigo para o mais recente (linha do tempo)
 export const projetos = [
   {
-    nome: 'Snakobra (JogoPy)',
-    data: 'Jun/2026',
-    descricao: {
-      pt: 'Jogo da cobrinha em Python, projeto final da disciplina Introdução a Algoritmos, com pontuação, ranking Top 5 salvo em arquivo e testes automatizados.',
-      en: 'Snake game in Python, the final project of the Introduction to Algorithms course, with score, a Top 5 ranking saved to file and automated tests.',
-    },
-    tecnologias: ['Python', 'Pygame', 'pytest'],
-    repositorio: 'https://github.com/VCTRPL/JogoPy',
-    site: null,
-    imagem: null,
-  },
-  {
     nome: 'Portfólio 3D',
     data: 'Out/2026',
     descricao: {
@@ -60,18 +48,6 @@ export const projetos = [
     repositorio: 'https://github.com/VCTRPL/Portfolio-3D',
     site: 'https://vctrpl.vercel.app',
     imagem: '/projects/portfolio-3d.webp',
-  },
-  {
-    nome: 'Catálogo de Produtos',
-    data: 'Nov/2026',
-    descricao: {
-      pt: 'Catálogo de produtos em React integrado a uma API REST, com busca por nome e página de detalhes com estoque.',
-      en: 'Product catalog in React integrated with a REST API, with search by name and a details page showing stock.',
-    },
-    tecnologias: ['React', 'Vite', 'Node.js', 'Express'],
-    repositorio: 'https://github.com/VCTRPL/catalogo-produtos',
-    site: null,
-    imagem: null,
   },
   {
     nome: 'All Mar Beach Sports',
