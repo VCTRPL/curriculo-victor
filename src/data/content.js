@@ -3,7 +3,7 @@
 
 export const perfil = {
   nome: 'Victor Reis Silva de Paula',
-  foto: '/foto.jpg',
+  foto: '/imagens/foto.jpg',
   cidade: 'Betim, MG',
   email: 'victorrsdp@gmail.com',
   telefone: '(31) 99777-7135',
@@ -47,7 +47,7 @@ export const projetos = [
     tecnologias: ['React', 'Three.js', 'React Three Fiber', 'Vite'],
     repositorio: 'https://github.com/VCTRPL/Portfolio-3D',
     site: 'https://vctrpl.vercel.app',
-    imagem: '/projects/portfolio-3d.webp',
+    imagem: '/imagens/portfolio-3d.webp',
   },
   {
     nome: 'All Mar Beach Sports',
@@ -59,7 +59,7 @@ export const projetos = [
     tecnologias: ['React', 'TypeScript', 'Vite', 'Three.js', 'GSAP'],
     repositorio: 'https://github.com/VCTRPL/allmar',
     site: 'https://allmar-beta.vercel.app',
-    imagem: '/projects/allmar.webp',
+    imagem: '/imagens/allmar.webp',
   },
   {
     nome: 'FatBoy Defumados',
@@ -71,7 +71,7 @@ export const projetos = [
     tecnologias: ['HTML', 'CSS', 'JavaScript', 'Vite', 'GSAP'],
     repositorio: 'https://github.com/VCTRPL/fatboy',
     site: 'https://fatboydefumados.vercel.app',
-    imagem: '/projects/fatboy.webp',
+    imagem: '/imagens/fatboy.webp',
   },
 ];
 

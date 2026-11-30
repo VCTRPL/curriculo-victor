@@ -140,8 +140,8 @@ Na **Vercel**: importe o repositório, use `npm run build` como comando de build
 ```
 curriculo-victor/
 ├── public/
-│   ├── foto.jpg                       # foto de perfil
-│   ├── projects/                      # imagens dos projetos
+│   ├── imagens/                       # foto de perfil e imagens dos projetos
+│   │   ├── foto.jpg
 │   │   ├── portfolio-3d.webp
 │   │   ├── allmar.webp
 │   │   └── fatboy.webp
@@ -171,7 +171,7 @@ curriculo-victor/
 
 | Portfólio 3D | All Mar Beach Sports | FatBoy Defumados |
 | :---: | :---: | :---: |
-| <img src="public/projects/portfolio-3d.webp" width="260"> | <img src="public/projects/allmar.webp" width="260"> | <img src="public/projects/fatboy.webp" width="260"> |
+| <img src="public/imagens/portfolio-3d.webp" width="260"> | <img src="public/imagens/allmar.webp" width="260"> | <img src="public/imagens/fatboy.webp" width="260"> |
 
 ---
 
