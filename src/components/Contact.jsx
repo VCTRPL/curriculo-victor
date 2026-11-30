@@ -3,7 +3,7 @@ import emailjs from '@emailjs/browser';
 import { FaEnvelope, FaWhatsapp, FaLinkedin, FaGithub } from 'react-icons/fa';
 import { perfil, textos } from '../data/content.js';
 
-// Chaves do EmailJS, lidas do arquivo .env.local (ou do painel da Vercel)
+
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;

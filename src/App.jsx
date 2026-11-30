@@ -7,7 +7,6 @@ import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 
 export default function App() {
-  // Idioma atual do site: 'pt' ou 'en'
   const [idioma, setIdioma] = useState('pt');
 
   return (
